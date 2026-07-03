@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>April — Developer & Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #080810;
+    --bg2:      #0F0F1A;
+    --bg3:      #14142A;
+    --border:   rgba(255,255,255,0.07);
+    --white:    #F0F0FF;
+    --dim:      #7A7A9A;
+    --dimmer:   #3A3A5A;
+    --accent:   #6C63FF;
+    --accent2:  #FF6B6B;
+    --accent3:  #43E97B;
+    --cyan:     #38F9D7;
+    --mono:     'JetBrains Mono', monospace;
+    --sans:     'Space Grotesk', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(8,8,16,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dim);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(108,99,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(67,233,123,0.07) 0%, transparent 60%);
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent3);
+  }
+
+  .hero-name {
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .hero-title {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 300;
+    color: var(--dim);
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--dim);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: #7B74FF;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Stats bar */
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {}
+
+  .stat-value {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--white);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ── Section base ── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--dim);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* ── About ── */
+  .about {
+    background: var(--bg2);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--dim);
+    line-height: 1.9;
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .about-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .stack-group-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    transition: all 0.2s;
+  }
+
+  .pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pill.accent { border-color: rgba(108,99,255,0.3); color: var(--accent); }
+  .pill.green  { border-color: rgba(67,233,123,0.3); color: var(--accent3); }
+  .pill.red    { border-color: rgba(255,107,107,0.3); color: var(--accent2); }
+  .pill.cyan   { border-color: rgba(56,249,215,0.3); color: var(--cyan); }
+
+  /* ── Projects ── */
+  .projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(108,99,255,0.15);
+  }
+
+  .project-card.featured {
+    grid-column: span 2;
+  }
+
+  .project-thumb {
+    width: 100%;
+    aspect-ratio: 16/7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ARES theme */
+  .thumb-ares {
+    background: linear-gradient(135deg, #0F0F1A 0%, #1A1A3E 100%);
+  }
+
+  .thumb-ares-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* NEXI theme */
+  .thumb-nexi {
+    background: linear-gradient(135deg, #0A1A0A 0%, #0D2818 100%);
+  }
+
+  /* TechGear theme */
+  .thumb-techgear {
+    background: linear-gradient(135deg, #080808 0%, #0A1A08 100%);
+  }
+
+  /* WarFront theme */
+  .thumb-warfront {
+    background: linear-gradient(135deg, #0A0A08 0%, #1A1400 100%);
+  }
+
+  /* Mini UI mockup inside thumb */
+  .mockup-browser {
+    width: 85%;
+    max-width: 500px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+  }
+
+  .mockup-bar {
+    height: 28px;
+    background: rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .mockup-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+
+  .mockup-content {
+    padding: 16px;
+  }
+
+  /* ARES dashboard mockup */
+  .ares-dash {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 10px;
+    height: 120px;
+  }
+
+  .ares-sidebar {
+    background: rgba(108,99,255,0.1);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 6px;
+  }
+
+  .ares-sidebar-item {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(108,99,255,0.3);
+  }
+
+  .ares-sidebar-item.active {
+    background: rgba(108,99,255,0.8);
+  }
+
+  .ares-main {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ares-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .ares-stat {
+    background: rgba(108,99,255,0.1);
+    border-radius: 4px;
+    height: 30px;
+    border: 1px solid rgba(108,99,255,0.2);
+  }
+
+  .ares-chart {
+    flex: 1;
+    background: rgba(108,99,255,0.05);
+    border-radius: 4px;
+    border: 1px solid rgba(108,99,255,0.1);
+    display: flex;
+    align-items: flex-end;
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .chart-bar {
+    flex: 1;
+    border-radius: 2px 2px 0 0;
+    background: rgba(108,99,255,0.4);
+  }
+
+  .chart-bar.tall { background: rgba(108,99,255,0.8); }
+
+  /* NEXI chat mockup */
+  .nexi-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .chat-bubble {
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 9px;
+    max-width: 80%;
+    line-height: 1.3;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .chat-bubble.in {
+    background: rgba(255,255,255,0.08);
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+  }
+
+  .chat-bubble.out {
+    background: rgba(37,211,102,0.2);
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    color: rgba(67,233,123,0.9);
+  }
+
+  /* TechGear mockup */
+  .techgear-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 120px;
+    justify-content: center;
+  }
+
+  .tg-line {
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(57,255,20,0.3);
+  }
+
+  .tg-line.wide { width: 70%; background: rgba(57,255,20,0.6); }
+  .tg-line.mid  { width: 50%; }
+  .tg-line.thin { width: 30%; background: rgba(57,255,20,0.15); }
+  .tg-btn {
+    width: 80px; height: 24px; border-radius: 4px;
+    background: rgba(57,255,20,0.3);
+    border: 1px solid rgba(57,255,20,0.5);
+    margin-top: 8px;
+  }
+
+  /* WarFront mockup */
+  .warfront-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 120px;
+    justify-content: center;
+  }
+
+  .wf-line {
+    height: 8px;
+    border-radius: 0;
+    background: rgba(245,184,0,0.3);
+  }
+
+  .wf-line.wide { width: 60%; background: rgba(245,184,0,0.7); }
+  .wf-line.mid  { width: 40%; }
+  .wf-line.accent {
+    width: 100%;
+    height: 2px;
+    background: rgba(245,184,0,0.4);
+    margin: 4px 0;
+  }
+
+  /* Project info */
+  .project-info {
+    padding: 28px 32px;
+  }
+
+  .project-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--bg3);
+    color: var(--dim);
+    border: 1px solid var(--border);
+  }
+
+  .project-tag.live {
+    background: rgba(67,233,123,0.1);
+    color: var(--accent3);
+    border-color: rgba(67,233,123,0.3);
+  }
+
+  .project-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+
+  .project-card:hover .project-link { gap: 10px; }
+
+  /* ── Landing Pages Section ── */
+  .landings { background: var(--bg2); }
+
+  .landings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .landing-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+    background: var(--bg3);
+  }
+
+  .landing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  }
+
+  .landing-card:nth-child(1):hover { border-color: #39FF14; box-shadow: 0 24px 60px rgba(57,255,20,0.1); }
+  .landing-card:nth-child(2):hover { border-color: #F5B800; box-shadow: 0 24px 60px rgba(245,184,0,0.1); }
+
+  .landing-preview {
+    width: 100%;
+    aspect-ratio: 16/8;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* TechGear full preview */
+  .preview-techgear {
+    background: #080808;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .tg-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .tg-logo {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #39FF14;
+    font-weight: 700;
+  }
+
+  .tg-navlinks {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tg-navlink {
+    width: 24px; height: 4px;
+    background: rgba(57,255,20,0.2);
+    border-radius: 2px;
+  }
+
+  .tg-hero-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .tg-h1 {
+    font-size: 16px;
+    font-weight: 900;
+    color: #39FF14;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .tg-sub {
+    font-size: 8px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .tg-cta {
+    display: inline-block;
+    background: #39FF14;
+    color: #000;
+    font-size: 7px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 3px;
+    width: fit-content;
+    margin-top: 4px;
+  }
+
+  .tg-categories {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+  }
+
+  .tg-cat {
+    flex: 1;
+    height: 30px;
+    background: rgba(57,255,20,0.05);
+    border: 1px solid rgba(57,255,20,0.15);
+    border-radius: 4px;
+  }
+
+  /* WarFront full preview */
+  .preview-warfront {
+    background: #0A0A08;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 8px;
+    position: relative;
+  }
+
+  .wf-slash {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(245,184,0,0.03) 40%);
+  }
+
+  .wf-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .wf-logo {
+    font-size: 11px;
+    font-weight: 900;
+    color: #F5B800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .wf-navlinks {
+    display: flex;
+    gap: 8px;
+  }
+
+  .wf-navlink {
+    width: 20px; height: 3px;
+    background: rgba(245,184,0,0.25);
+  }
+
+  .wf-hero {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .wf-eyebrow {
+    font-size: 7px;
+    color: #F5B800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .wf-h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.0;
+  }
+
+  .wf-h1 span { color: #F5B800; }
+
+  .wf-divider {
+    width: 40px; height: 2px;
+    background: #F5B800;
+    margin: 4px 0;
+  }
+
+  .wf-cta {
+    display: inline-block;
+    background: #F5B800;
+    color: #000;
+    font-size: 7px;
+    font-weight: 700;
+    padding: 5px 12px;
+    width: fit-content;
+  }
+
+  .landing-info {
+    padding: 24px 28px;
+  }
+
+  .landing-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .landing-desc {
+    font-size: 13px;
+    color: var(--dim);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .landing-tech {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .landing-tech span {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--dim);
+  }
+
+  /* ── Services ── */
+  .services { background: var(--bg); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .icon-purple { background: rgba(108,99,255,0.15); }
+  .icon-green  { background: rgba(67,233,123,0.15); }
+  .icon-red    { background: rgba(255,107,107,0.15); }
+
+  .service-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: var(--dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .service-price {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  /* ── Contact ── */
+  .contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .contact-glow {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,0.12), transparent 70%);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact .section-label { justify-content: center; }
+  .contact .section-label::after { display: none; }
+
+  .contact-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--dimmer);
+  }
+
+  .footer-right {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-right a {
+    font-size: 12px;
+    color: var(--dimmer);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-right a:hover { color: var(--white); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-eyebrow  { animation-delay: 0.1s; }
+  .hero-name     { animation-delay: 0.2s; }
+  .hero-title    { animation-delay: 0.3s; }
+  .hero-desc     { animation-delay: 0.4s; }
+  .hero-actions  { animation-delay: 0.5s; }
+  .hero-stats    { animation-delay: 0.6s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .landings-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">april.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#work">Design Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Available for freelance</div>
+    <h1 class="hero-name">April.</h1>
+    <p class="hero-title">
+      Full-Stack Developer<br>
+      <span>& IT Infrastructure</span>
+    </p>
+    <p class="hero-desc">
+      I build WhatsApp bots, web applications, and SaaS platforms 
+      that run real businesses — not demos. Based in Indonesia, 
+      working with clients worldwide.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="https://fiverr.com" target="_blank" class="btn-secondary">Hire me on Fiverr →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-value">500+</span>
+        <span class="stat-label">Employees Served</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">2</span>
+        <span class="stat-label">Production Systems</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">0</span>
+        <span class="stat-label">Critical CVEs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">98</span>
+        <span class="stat-label">PageSpeed Score</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About</div>
+  <h2 class="section-title">IT by day.<br>Developer by night.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I manage <strong>network infrastructure for a 500+ employee 
+        manufacturing facility</strong> — MikroTik routers, VLANs, 
+        managed switches, WiFi systems. When I'm not keeping 
+        the network running, I'm building software.
+      </p>
+      <p>
+        Two projects define my work: <strong>NEXI</strong>, 
+        a WhatsApp IT helpdesk bot serving the entire facility, 
+        and <strong>ARES</strong>, a multi-tenant SaaS platform 
+        for facility management — both running in production right now.
+      </p>
+      <p>
+        I also do freelance work in <strong>graphic design, 
+        icon sets, and font creation</strong> — published on 
+        Noun Project, Creative Fabrica, and Graphicriver.
+      </p>
+    </div>
+    <div class="about-stack">
+      <div>
+        <div class="stack-group-label">Development</div>
+        <div class="stack-pills">
+          <span class="pill accent">Next.js</span>
+          <span class="pill accent">TypeScript</span>
+          <span class="pill accent">React</span>
+          <span class="pill accent">Node.js</span>
+          <span class="pill accent">Supabase</span>
+          <span class="pill accent">PostgreSQL</span>
+          <span class="pill accent">Tailwind CSS</span>
+          <span class="pill accent">Go</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-group-label">Automation & Bot</div>
+        <div class="stack-pills">
+          <span class="pill green">whatsmeow</span>
+          <span class="pill green">whatsapp-web.js</span>
+          <span class="pill green">Groq LLaMA</span>
+          <span class="pill green">n8n</span>
+          <span class="pill green">Baileys</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-group-label">Infrastructure</div>
+        <div class="stack-pills">
+          <span class="pill cyan">MikroTik</span>
+          <span class="pill cyan">VLAN</span>
+          <span class="pill cyan">WiFi Management</span>
+          <span class="pill cyan">Network Security</span>
+        </div>
+      </div>
+      <div>
+        <div class="stack-group-label">Design</div>
+        <div class="stack-pills">
+          <span class="pill red">Icon Design</span>
+          <span class="pill red">Font Creation</span>
+          <span class="pill red">UI/UX</span>
+          <span class="pill red">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-label">Projects</div>
+  <h2 class="section-title">Production systems.<br>Real results.</h2>
+  <p class="section-sub">Not demos. Not tutorials. Systems running in production right now.</p>
+
+  <div class="projects-grid">
+
+    <!-- ARES — Featured -->
+    <a href="https://ares-roombook.vercel.app" target="_blank" class="project-card featured">
+      <div class="project-thumb thumb-ares">
+        <div class="mockup-browser" style="width:75%; max-width:580px;">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#FF5F56"></div>
+            <div class="mockup-dot" style="background:#FFBD2E"></div>
+            <div class="mockup-dot" style="background:#27C93F"></div>
+            <div style="flex:1; height:12px; background:rgba(255,255,255,0.05); border-radius:3px; margin-left:8px; display:flex; align-items:center; padding:0 8px;">
+              <span style="font-family:monospace; font-size:8px; color:rgba(255,255,255,0.3);">ares-roombook.vercel.app</span>
+            </div>
+          </div>
+          <div class="mockup-content">
+            <div class="ares-dash">
+              <div class="ares-sidebar">
+                <div class="ares-sidebar-item active"></div>
+                <div class="ares-sidebar-item"></div>
+                <div class="ares-sidebar-item"></div>
+                <div class="ares-sidebar-item"></div>
+                <div class="ares-sidebar-item"></div>
+              </div>
+              <div class="ares-main">
+                <div class="ares-stat-row">
+                  <div class="ares-stat"></div>
+                  <div class="ares-stat"></div>
+                  <div class="ares-stat"></div>
+                </div>
+                <div class="ares-chart">
+                  <div class="chart-bar" style="height:40%"></div>
+                  <div class="chart-bar tall" style="height:75%"></div>
+                  <div class="chart-bar" style="height:55%"></div>
+                  <div class="chart-bar tall" style="height:90%"></div>
+                  <div class="chart-bar" style="height:60%"></div>
+                  <div class="chart-bar" style="height:45%"></div>
+                  <div class="chart-bar tall" style="height:80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags">
+          <span class="project-tag live">● Live on Vercel</span>
+          <span class="project-tag">SaaS</span>
+          <span class="project-tag">Next.js</span>
+          <span class="project-tag">Supabase</span>
+          <span class="project-tag">Multi-tenant</span>
+        </div>
+        <div class="project-name">ARES Roombook</div>
+        <p class="project-desc">
+          Multi-tenant SaaS platform for facility management — room booking, 
+          catering management, and visitor tracking. Built with Next.js 14, 
+          TypeScript, and Supabase. Fully responsive, live in production.
+        </p>
+        <span class="project-link">View live project →</span>
+      </div>
+    </a>
+
+    <!-- NEXI -->
+    <a href="#" class="project-card">
+      <div class="project-thumb thumb-nexi">
+        <div class="mockup-browser" style="width:80%;">
+          <div class="mockup-bar">
+            <div class="mockup-dot" style="background:#FF5F56"></div>
+            <div class="mockup-dot" style="background:#FFBD2E"></div>
+            <div class="mockup-dot" style="background:#27C93F"></div>
+            <div style="flex:1; height:12px; background:rgba(255,255,255,0.05); border-radius:3px; margin-left:8px; display:flex; align-items:center; padding:0 8px;">
+              <span style="font-family:monospace; font-size:8px; color:rgba(255,255,255,0.3);">NEXI — IT Helpdesk</span>
+            </div>
+          </div>
+          <div class="mockup-content">
+            <div class="nexi-chat">
+              <div class="chat-bubble in">Hi, my printer is offline 🖨️</div>
+              <div class="chat-bubble out">🤖 NEXI IT Support<br>1️⃣ Report Issue  2️⃣ Check Status</div>
+              <div class="chat-bubble in">1</div>
+              <div class="chat-bubble out">✅ Ticket #1042 created!<br>IT team notified.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags">
+          <span class="project-tag live">● Production</span>
+          <span class="project-tag">WhatsApp Bot</span>
+          <span class="project-tag">Node.js</span>
+          <span class="project-tag">LLaMA AI</span>
+        </div>
+        <div class="project-name">NEXI</div>
+        <p class="project-desc">
+          WhatsApp IT helpdesk bot for a 500+ employee manufacturing facility. 
+          Handles ticket creation, AI-powered resolution, and escalation 
+          workflows automatically. Zero critical vulnerabilities.
+        </p>
+        <span class="project-link">View case study →</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- LANDING PAGES -->
+<section class="landings" id="work">
+  <div class="section-label">Design Work</div>
+  <h2 class="section-title">Landing pages<br>& visual design.</h2>
+  <p class="section-sub">UI/UX design work — from gaming brands to enterprise SaaS.</p>
+
+  <div class="landings-grid">
+
+    <!-- TechGear -->
+    <a href="#" class="landing-card">
+      <div class="landing-preview preview-techgear">
+        <div class="tg-nav">
+          <div class="tg-logo">TECHGEAR</div>
+          <div class="tg-navlinks">
+            <div class="tg-navlink"></div>
+            <div class="tg-navlink"></div>
+            <div class="tg-navlink"></div>
+          </div>
+        </div>
+        <div class="tg-hero-text">
+          <div class="tg-h1">GEAR UP.<br>DOMINATE.</div>
+          <div class="tg-sub">Premium gaming peripherals for serious players</div>
+          <div class="tg-cta">SHOP NOW</div>
+        </div>
+        <div class="tg-categories">
+          <div class="tg-cat"></div>
+          <div class="tg-cat"></div>
+          <div class="tg-cat"></div>
+        </div>
+      </div>
+      <div class="landing-info">
+        <div class="landing-name">TechGear</div>
+        <p class="landing-desc">
+          Gaming peripheral e-commerce landing page. Dark theme with neon 
+          green accents, SVG product illustrations, and category showcase.
+        </p>
+        <div class="landing-tech">
+          <span>HTML/CSS</span>
+          <span>SVG Illustration</span>
+          <span>Gaming Theme</span>
+          <span>Dark UI</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- WarFront -->
+    <a href="#" class="landing-card">
+      <div class="landing-preview preview-warfront">
+        <div class="wf-slash"></div>
+        <div class="wf-nav">
+          <div class="wf-logo">WARFRONT</div>
+          <div class="wf-navlinks">
+            <div class="wf-navlink"></div>
+            <div class="wf-navlink"></div>
+            <div class="wf-navlink"></div>
+          </div>
+        </div>
+        <div class="wf-hero">
+          <div class="wf-eyebrow">Official Game Site</div>
+          <div class="wf-h1">THE WAR<br><span>BEGINS</span><br>NOW.</div>
+          <div class="wf-divider"></div>
+          <div class="wf-cta">PLAY NOW</div>
+        </div>
+      </div>
+      <div class="landing-info">
+        <div class="landing-name">WarFront</div>
+        <p class="landing-desc">
+          Battlefield-style war game landing page. Military aesthetic with 
+          gold accents, diagonal slash motifs, weapons roster, and 
+          platform release dates.
+        </p>
+        <div class="landing-tech">
+          <span>HTML/CSS</span>
+          <span>SVG Illustration</span>
+          <span>Game UI</span>
+          <span>Military Theme</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">Services</div>
+  <h2 class="section-title">What I build<br>for you.</h2>
+  <p class="section-sub">Available for freelance projects via Fiverr or direct engagement.</p>
+
+  <div class="services-grid">
+    <a href="https://fiverr.com" target="_blank" class="service-card">
+      <div class="service-icon icon-green">💬</div>
+      <div class="service-name">WhatsApp Bot + Web App</div>
+      <p class="service-desc">
+        Custom WhatsApp bot integrated with a web dashboard. 
+        Auto-reply flows, ticketing, AI responses, 
+        and full admin control.
+      </p>
+      <div class="service-price">From $150 · Fiverr →</div>
+    </a>
+
+    <a href="https://fiverr.com" target="_blank" class="service-card">
+      <div class="service-icon icon-purple">🌐</div>
+      <div class="service-name">Website & Landing Page</div>
+      <p class="service-desc">
+        Modern, fast, responsive websites built with 
+        Next.js and Tailwind CSS. 
+        PageSpeed 90+, SEO-friendly, deployed on Vercel.
+      </p>
+      <div class="service-price">From $80 · Fiverr →</div>
+    </a>
+
+    <a href="https://fiverr.com" target="_blank" class="service-card">
+      <div class="service-icon icon-red">⚡</div>
+      <div class="service-name">AI Automation & n8n</div>
+      <p class="service-desc">
+        Business workflow automation using n8n, 
+        AI integrations, and custom bots. 
+        Stop doing repetitive tasks manually.
+      </p>
+      <div class="service-price">From $100 · Coming soon</div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's build<br>something real.</h2>
+    <p class="section-sub" style="margin:0 auto;">
+      Have a project in mind? Message me on Fiverr 
+      before ordering — let's make sure we're a good fit first.
+    </p>
+    <div class="contact-actions">
+      <a href="https://fiverr.com" target="_blank" class="btn-primary">Message on Fiverr →</a>
+      <a href="https://linkedin.com" target="_blank" class="btn-secondary">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2026 Esa Prasetio Nugroho (April) · april.dev</div>
+  <div class="footer-right">
+    <a href="https://fiverr.com" target="_blank">Fiverr</a>
+    <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    <a href="https://github.com" target="_blank">GitHub</a>
+    <a href="https://ares-roombook.vercel.app" target="_blank">ARES Live</a>
+  </div>
+</footer>
+
+</body>
+</html>
